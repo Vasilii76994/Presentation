@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+        /* Design System */
+        :root {
+            /* Primitive Color Tokens */
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-brown-600: rgba(94, 82, 64, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-charcoal-800: rgba(38, 40, 40, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-300: rgba(50, 184, 198, 1);
+            --color-teal-400: rgba(45, 166, 178, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-teal-800: rgba(41, 150, 161, 1);
+            --color-red-400: rgba(255, 84, 89, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-400: rgba(230, 129, 97, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+
+            /* RGB versions for opacity control */
+            --color-brown-600-rgb: 94, 82, 64;
+            --color-teal-500-rgb: 33, 128, 141;
+            --color-slate-900-rgb: 19, 52, 59;
+            --color-slate-500-rgb: 98, 108, 113;
+            --color-red-500-rgb: 192, 21, 47;
+            --color-red-400-rgb: 255, 84, 89;
+            --color-orange-500-rgb: 168, 75, 47;
+            --color-orange-400-rgb: 230, 129, 97;
+
+            /* Background color tokens (Light Mode) */
+            --color-bg-1: rgba(59, 130, 246, 0.08);
+            --color-bg-2: rgba(245, 158, 11, 0.08);
+            --color-bg-3: rgba(34, 197, 94, 0.08);
+            --color-bg-4: rgba(239, 68, 68, 0.08);
+            --color-bg-5: rgba(147, 51, 234, 0.08);
+            --color-bg-6: rgba(249, 115, 22, 0.08);
+            --color-bg-7: rgba(236, 72, 153, 0.08);
+            --color-bg-8: rgba(6, 182, 212, 0.08);
+
+            /* Semantic Color Tokens */
+            --color-background: #ffffff;
+            --color-surface: #ffffff;
+            --color-text: #0f172a;
+            --color-text-secondary: #475569;
+            --color-primary: #0f172a;
+            --color-primary-hover: #1e293b;
+            --color-primary-active: #334155;
+            --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+            --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+            --color-btn-primary-text: var(--color-cream-50);
+            --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+            --color-success: var(--color-teal-500);
+            --color-error: var(--color-red-500);
+            --color-warning: var(--color-orange-500);
+            --color-info: var(--color-slate-500);
+            --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+
+            /* Typography */
+            --font-family-base: "Arial", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-size-xs: 11px;
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-md: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-size-4xl: 32px;
+            --font-size-5xl: 48px;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 550;
+            --font-weight-bold: 600;
+            --line-height-tight: 1.2;
+            --line-height-normal: 1.5;
+            --letter-spacing-tight: -0.01em;
+
+            /* Spacing */
+            --space-4: 4px;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --space-48: 48px;
+            --space-64: 64px;
+
+            /* Border Radius */
+            --radius-sm: 6px;
+            --radius-base: 8px;
+            --radius-md: 10px;
+            --radius-lg: 12px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+
+            /* Animation */
+            --duration-fast: 150ms;
+            --duration-normal: 250ms;
+            --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Dark mode colors */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-background: var(--color-charcoal-700);
+                --color-surface: var(--color-charcoal-800);
+                --color-text: var(--color-gray-200);
+                --color-text-secondary: rgba(167, 169, 169, 0.7);
+                --color-primary: #64748b;
+                --color-primary-hover: #475569;
+                --color-primary-active: #334155;
+                --color-secondary: rgba(119, 124, 124, 0.15);
+                --color-secondary-hover: rgba(119, 124, 124, 0.25);
+                --color-secondary-active: rgba(119, 124, 124, 0.3);
+                --color-border: rgba(119, 124, 124, 0.3);
+                --color-btn-primary-text: var(--color-slate-900);
+                --color-card-border: rgba(119, 124, 124, 0.2);
+            }
+        }
+
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: var(--font-size-base);
+            font-family: var(--font-family-base);
+            line-height: var(--line-height-normal);
+            color: var(--color-text);
+            background-color: var(--color-background);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Presentation Container */
+        .presentation {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* Slide Container */
+        .slide-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-32);
+            position: relative;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: var(--space-64);
+            text-align: left;
+            min-height: 600px;
+            border: 1px solid var(--color-card-border);
+        }
+
+        .slide.active {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cover slide specific styles */
+        .slide--cover {
+            text-align: center;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #ffffff;
+            border: none;
+        }
+
+        .slide--cover h1 {
+            font-size: var(--font-size-5xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-16);
+            letter-spacing: var(--letter-spacing-tight);
+        }
+
+        .slide--cover .subtitle {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-medium);
+            margin-bottom: var(--space-32);
+            opacity: 0.9;
+        }
+
+        .slide--cover .tagline {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-normal);
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-text);
+            margin-bottom: var(--space-32);
+            line-height: var(--line-height-tight);
+            letter-spacing: var(--letter-spacing-tight);
+        }
+
+        h2 {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-semibold);
+            color: #0f172a;
+            margin-bottom: var(--space-24);
+            line-height: var(--line-height-tight);
+        }
+
+        /* List styles */
+        .bullet-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .bullet-list li {
+            margin-bottom: var(--space-16);
+            padding-left: var(--space-24);
+            position: relative;
+            font-size: var(--font-size-lg);
+            line-height: 1.4;
+        }
+
+        .bullet-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-weight: var(--font-weight-bold);
+            font-size: var(--font-size-xl);
+        }
+
+        /* Do/Don't lists */
+        .do-dont-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-32);
+            margin-top: var(--space-24);
+        }
+
+        .do-list, .dont-list {
+            background: var(--color-bg-1);
+            border-radius: var(--radius-md);
+            padding: var(--space-24);
+            border-left: 4px solid var(--color-success);
+        }
+
+        .dont-list {
+            background: var(--color-bg-4);
+            border-left-color: var(--color-error);
+        }
+
+        .do-list h3, .dont-list h3 {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-16);
+            color: var(--color-text);
+        }
+
+        .do-list ul, .dont-list ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .do-list li, .dont-list li {
+            margin-bottom: var(--space-12);
+            font-size: var(--font-size-md);
+            line-height: 1.4;
+        }
+
+        /* Stats and notes */
+        .stats, .note, .warning {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: var(--radius-md);
+            padding: var(--space-16);
+            margin-top: var(--space-24);
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-medium);
+            color: #1e293b;
+        }
+
+        .warning {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .highlight-box {
+            background: rgba(15, 23, 42, 0.08);
+            border: 2px solid #0f172a;
+            border-radius: var(--radius-md);
+            padding: var(--space-20);
+            margin: var(--space-20) 0;
+            text-align: center;
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            color: #0f172a;
+        }
+
+        .flow-step {
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: var(--radius-md);
+            padding: var(--space-16);
+            margin: var(--space-12) 0;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: var(--space-12);
+            margin: var(--space-20) 0;
+        }
+
+        .company-item {
+            background: rgba(59, 130, 246, 0.1);
+            padding: var(--space-12);
+            border-radius: var(--radius-base);
+            text-align: center;
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-sm);
+            color: #1e293b;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .stats::before, .note::before {
+            content: '→';
+            margin-right: var(--space-8);
+            color: #3b82f6;
+            font-weight: var(--font-weight-bold);
+        }
+
+        .warning::before {
+            content: '⚠️';
+        }
+
+        /* Chart container */
+        .chart-container {
+            margin: var(--space-24) 0;
+            text-align: center;
+        }
+
+        .chart-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Closing statement */
+        .closing {
+            background: rgba(15, 23, 42, 0.08);
+            border: 2px solid #0f172a;
+            border-radius: var(--radius-md);
+            padding: var(--space-24);
+            margin-top: var(--space-32);
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            text-align: center;
+            color: #0f172a;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-24) var(--space-32);
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-card-border);
+        }
+
+        .nav-button {
+            background: #0f172a;
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-base);
+            padding: var(--space-12) var(--space-24);
+            font-size: var(--font-size-md);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            transition: background-color var(--duration-fast) var(--ease-standard);
+            min-width: 120px;
+        }
+
+        .nav-button:hover:not(:disabled) {
+            background: #1e293b;
+        }
+
+        .nav-button:active:not(:disabled) {
+            background: #334155;
+        }
+
+        .nav-button:disabled {
+            background: var(--color-secondary);
+            color: var(--color-text-secondary);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .slide-counter {
+            font-size: var(--font-size-md);
+            font-weight: var(--font-weight-medium);
+            color: var(--color-text-secondary);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .slide-container {
+                padding: var(--space-16);
+            }
+
+            .slide {
+                padding: var(--space-32);
+                min-height: auto;
+            }
+
+            .slide--cover h1 {
+                font-size: var(--font-size-4xl);
+            }
+
+            .slide--cover .subtitle {
+                font-size: var(--font-size-2xl);
+            }
+
+            .slide--cover .tagline {
+                font-size: var(--font-size-lg);
+            }
+
+            h1 {
+                font-size: var(--font-size-3xl);
+            }
+
+            h2 {
+                font-size: var(--font-size-2xl);
+            }
+
+            .do-dont-container {
+                grid-template-columns: 1fr;
+                gap: var(--space-16);
+            }
+
+            .bullet-list li {
+                font-size: var(--font-size-md);
+            }
+
+            .navigation {
+                padding: var(--space-16);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navigation {
+                flex-direction: column;
+                gap: var(--space-12);
+            }
+
+            .nav-button {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <div class="slide-container">
+            <!-- Slide 1: Cover -->
+            <div class="slide slide--cover active" data-slide="1">
+                <h1></h1>
+                <div class="subtitle">Систематический подход к управлению капиталом на американском рынке</div>
+                <div class="tagline"></div>
+            </div>
+
+            <!-- Slide 2: Philosophy -->
+            <div class="slide" data-slide="2">
+                <h2>Философия Подхода</h2>
+                <p style="font-size: var(--font-size-xl); margin-bottom: var(--space-24); font-weight: var(--font-weight-medium);">Инвестирование в надежные ликвидные акции американского рынка, преимущественно входящие в индекс S&P 500.</p>
+                
+                <div class="highlight-box">
+                    Цель стратегии — позиционирование на стороне глобального денежного потока.
+                </div>
+                
+                <p style="font-size: var(--font-size-lg); margin-top: var(--space-24); line-height: 1.6;">Капитализация крупнейших компаний растет за счет постоянного притока ликвидности в индексные фонды. Стратегия основана на следовании этому структурному тренду.</p>
+            </div>
+
+            <!-- Slide 3: Logic -->
+            <div class="slide" data-slide="3">
+                <h2>Рыночная Механика</h2>
+                
+                <div style="display: flex; flex-direction: column; gap: var(--space-16); margin: var(--space-24) 0;">
+                    <div style="display: flex; align-items: center; gap: var(--space-16);">
+                        <div style="background: #3b82f6; color: white; padding: var(--space-12); border-radius: var(--radius-base); font-weight: var(--font-weight-bold); min-width: 200px; text-align: center;">Источник ликвидности</div>
+                        <div style="font-size: var(--font-size-lg);">→ США — главный источник эмиссии и мировой ликвидности</div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: var(--space-16);">
+                        <div style="background: #3b82f6; color: white; padding: var(--space-12); border-radius: var(--radius-base); font-weight: var(--font-weight-bold); min-width: 200px; text-align: center;">Механизм распределения</div>
+                        <div style="font-size: var(--font-size-lg);">→ Новые деньги направляются в индексные фонды (ETF)</div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: var(--space-16);">
+                        <div style="background: #3b82f6; color: white; padding: var(--space-12); border-radius: var(--radius-base); font-weight: var(--font-weight-bold); min-width: 200px; text-align: center;">Структурный эффект</div>
+                        <div style="font-size: var(--font-size-lg);">→ ETF механически покупают акции топ-компаний индекса, создавая устойчивый приток капитала</div>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid #3b82f6; border-radius: var(--radius-md); padding: var(--space-20); margin: var(--space-24) 0; text-align: center;">
+                    <strong style="font-size: var(--font-size-xl); color: #3b82f6;">свыше $1 трлн — ожидаемый приток в пассивные фонды за 12 месяцев (2025)</strong>
+                </div>
+                
+                <div class="highlight-box">
+                    Оптимальное решение: фокус на топ-20 крупнейших компаний по капитализации и весу в индексах
+                </div>
+            </div>
+
+            <!-- Slide 4: Strategy -->
+            <div class="slide" data-slide="4">
+                <h2>Критерии Отбора</h2>
+                
+                <div style="margin-bottom: var(--space-32);">
+                    <h3 style="font-size: var(--font-size-xl); margin-bottom: var(--space-16); color: var(--color-primary);">Фокус стратегии</h3>
+                    <ul class="bullet-list">
+                        <li>Лидеры S&P 500</li>
+                        <li>Преимущественно технологический сектор</li>
+                        <li>Реже — сырьевые и оборонные компании</li>
+                    </ul>
+                </div>
+                
+                <div style="margin-bottom: var(--space-32);">
+                    <h3 style="font-size: var(--font-size-xl); margin-bottom: var(--space-16); color: var(--color-primary);">Фильтры отбора</h3>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-16);">
+                        <div style="display: flex; align-items: center; gap: var(--space-8);"><span style="color: #10b981; font-size: var(--font-size-xl);">✓</span> Приток институциональной ликвидности</div>
+                        <div style="display: flex; align-items: center; gap: var(--space-8);"><span style="color: #10b981; font-size: var(--font-size-xl);">✓</span> Активные программы buyback</div>
+                        <div style="display: flex; align-items: center; gap: var(--space-8);"><span style="color: #10b981; font-size: var(--font-size-xl);">✓</span> Стабильный денежный поток</div>
+                        <div style="display: flex; align-items: center; gap: var(--space-8);"><span style="color: #10b981; font-size: var(--font-size-xl);">✓</span> Сильная капитализация</div>
+                    </div>
+                </div>
+                
+                <div style="background: rgba(59, 130, 246, 0.1); border: 1px solid #3b82f6; border-radius: var(--radius-md); padding: var(--space-20); margin: var(--space-24) 0; text-align: center;">
+                    <strong style="font-size: var(--font-size-lg); color: #3b82f6;">Топ-20 компаний = 50% капитализации S&P 500</strong>
+                </div>
+                
+                <div class="company-grid">
+                    <div class="company-item">NVIDIA</div>
+                    <div class="company-item">Apple</div>
+                    <div class="company-item">Microsoft</div>
+                    <div class="company-item">Alphabet</div>
+                    <div class="company-item">Amazon</div>
+                    <div class="company-item">Meta</div>
+                    <div class="company-item">Tesla</div>
+                    <div class="company-item">Broadcom</div>
+                    <div class="company-item">AMD</div>
+                    <div class="company-item">Oracle Corp</div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Timing -->
+            <div class="slide" data-slide="5">
+                <h2>Стратегия</h2>
+                
+                <p style="font-size: var(--font-size-xl); margin-bottom: var(--space-24); font-weight: var(--font-weight-medium);">Выбор активов определяется текущей макроэкономической и геополитической обстановкой.</p>
+                
+                <p style="font-size: var(--font-size-lg); margin-bottom: var(--space-24); line-height: 1.6;">Приоритет получают сектора, в которые смещаются глобальные потоки капитала.</p>
+                
+                <div style="background: rgba(59, 130, 246, 0.1); border-radius: var(--radius-md); padding: var(--space-20); margin: var(--space-24) 0;">
+                    <h3 style="font-size: var(--font-size-xl); margin-bottom: var(--space-16); color: #3b82f6);">Примеры тематической аллокации:</h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-24); margin-top: var(--space-16);">
+                        <div>
+                            <strong style="color: #10b981;">Текущий 2025:</strong>
+                            <ul style="margin: var(--space-8) 0 0 var(--space-16); padding: 0;">
+                                <li>Редкоземельные металлы</li>
+                                <li>Золото</li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <strong style="color: #f59e0b;">Предыдущие периоды:</strong>
+                            <ul style="margin: var(--space-8) 0 0 var(--space-16); padding: 0;">
+                                <li>Энергетика</li>
+                                <li>Оборонка</li>
+                                <li>Инфраструктура</li>
+                                <li>Фармацевтика</li>
+                                <li>AI-сектор</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="note">Гибкость в секторальной аллокации позволяет адаптироваться к изменениям макросреды</div>
+            </div>
+
+            <!-- Slide 6: Timing and Cycles -->
+            <div class="slide" data-slide="6">
+                <h2>Циклическое Управление</h2>
+                
+                <div style="margin-bottom: var(--space-32);">
+                    <h3 style="font-size: var(--font-size-xl); margin-bottom: var(--space-16); color: var(--color-primary);">Сезонность рынка</h3>
+                    <p style="font-size: var(--font-size-lg); margin-bottom: var(--space-20);">Стратегия учитывает исторические паттерны сезонности: рост после коррекций, особенно в осенне-весенние циклы.</p>
+                    
+                    <div style="display: flex; gap: var(--space-20); margin: var(--space-20) 0;">
+                        <div style="flex: 1; background: rgba(239, 68, 68, 0.1); padding: var(--space-16); border-radius: var(--radius-md); border-left: 4px solid #ef4444;">
+                            <strong>Август-Сентябрь:</strong> период повышенной волатильности и коррекций
+                        </div>
+                        <div style="flex: 1; background: rgba(16, 185, 129, 0.1); padding: var(--space-16); border-radius: var(--radius-md); border-left: 4px solid #10b981;">
+                            <strong>Октябрь-Декабрь:</strong> исторически сильный период роста
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: var(--space-32);">
+                    <h3 style="font-size: var(--font-size-xl); margin-bottom: var(--space-16); color: var(--color-primary);">Тактика управления</h3>
+                    <ul class="bullet-list">
+                        <li>Набор позиций после коррекций</li>
+                        <li>Фиксация прибыли перед следующим циклом коррекций</li>
+                        <li>Досрочное закрытие позиций при достижении целевых уровней</li>
+                        <li>Оперативное перераспределение капитала</li>
+                    </ul>
+                </div>
+                
+                <div class="note">Гибкость важнее жесткого следования календарю</div>
+            </div>
+
+            <!-- Slide 7: Institutional Signals -->
+            <div class="slide" data-slide="7">
+                <h2>Анализ Институциональной Активности</h2>
+                
+                <p style="font-size: var(--font-size-xl); margin-bottom: var(--space-24); font-weight: var(--font-weight-medium);">Мониторинг опционных потоков для выявления позиционирования крупных участников рынка.</p>
+                
+                <div style="background: rgba(59, 130, 246, 0.1); border-radius: var(--radius-md); padding: var(--space-20); margin: var(--space-24) 0;">
+                    <h3 style="font-size: var(--font-size-xl); margin-bottom: var(--space-16); color: #3b82f6);">Методология:</h3>
+                    <div style="margin-bottom: var(--space-16);">
+                        <strong>Анализ позиций вне денег (OTM-опционы)</strong>
+                    </div>
+                    <div style="font-size: var(--font-size-lg); margin-bottom: var(--space-12);">→ Выявление ожиданий институциональных игроков</div>
+                    <div style="font-size: var(--font-size-lg);">→ Определение направления вероятного движения</div>
+                </div>
+                
+                <div style="background: rgba(16, 185, 129, 0.1); border-radius: var(--radius-md); padding: var(--space-20); margin: var(--space-24) 0;">
+                    <h3 style="font-size: var(--font-size-xl); margin-bottom: var(--space-16); color: #10b981);">Интерпретация сигналов:</h3>
+                    <p style="font-size: var(--font-size-lg); margin: 0;">Усиление активности в OTM-опционах на конкретный актив сигнализирует о вероятном сильном движении.</p>
+                </div>
+                
+                <div class="highlight-box">
+                    Крупные участники рынка обладают преимуществом в информации и ресурсах. Анализ их позиций дает дополнительное подтверждение инвестиционных гипотез.
+                </div>
+            </div>
+
+            <!-- Slide 8: Tools -->
+            <div class="slide" data-slide="8">
+                <h2>Опционные Стратегии</h2>
+                
+                <p style="font-size: var(--font-size-xl); margin-bottom: var(--space-24); font-weight: var(--font-weight-medium);">Опционы используются как инструмент оптимизации точек входа и генерации дополнительного дохода.</p>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-24); margin: var(--space-24) 0;">
+                    <div style="background: rgba(16, 185, 129, 0.1); padding: var(--space-20); border-radius: var(--radius-md); border: 2px solid #10b981;">
+                        <h3 style="color: #10b981; margin-bottom: var(--space-16); font-size: var(--font-size-xl);">Продажа PUT</h3>
+                        <ul style="margin: 0; padding: 0; list-style: none; font-size: var(--font-size-md);">
+                            <li style="margin-bottom: var(--space-12); display: flex; align-items: flex-start; gap: var(--space-8);"><span>•</span> Вход в позицию по улучшенной цене</li>
+                            <li style="margin-bottom: var(--space-12); display: flex; align-items: flex-start; gap: var(--space-8);"><span>•</span> Получение опционной премии</li>
+                            <li style="margin-bottom: var(--space-12); display: flex; align-items: flex-start; gap: var(--space-8);"><span>•</span> Снижение эффективной стоимости покупки</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: rgba(245, 158, 11, 0.1); padding: var(--space-20); border-radius: var(--radius-md); border: 2px solid #f59e0b;">
+                        <h3 style="color: #f59e0b; margin-bottom: var(--space-16); font-size: var(--font-size-xl);">Продажа covered CALL</h3>
+                        <ul style="margin: 0; padding: 0; list-style: none; font-size: var(--font-size-md);">
+                            <li style="margin-bottom: var(--space-12); display: flex; align-items: flex-start; gap: var(--space-8);"><span>•</span> Генерация премии на существующие позиции</li>
+                            <li style="margin-bottom: var(--space-12); display: flex; align-items: flex-start; gap: var(--space-8);"><span>•</span> Снижение средней стоимости владения</li>
+                            <li style="margin-bottom: var(--space-12); display: flex; align-items: flex-start; gap: var(--space-8);"><span>•</span> Дополнительный доход от портфеля</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="note">Консервативное применение опционов, без спекулятивных позиций</div>
+            </div>
+
+            <!-- Slide 9: Risk Management -->
+            <div class="slide" data-slide="9">
+                <h2>Принципы Управления Рисками</h2>
+                
+                <div style="margin-bottom: var(--space-32);">
+                    <h3 style="font-size: var(--font-size-xl); margin-bottom: var(--space-16); color: var(--color-primary);">Что используется</h3>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-16);">
+                        <div style="display: flex; align-items: center; gap: var(--space-8);"><span style="color: #10b981; font-size: var(--font-size-xl);">✓</span> Высоколиквидные активы</div>
+                        <div style="display: flex; align-items: center; gap: var(--space-8);"><span style="color: #10b981; font-size: var(--font-size-xl);">✓</span> Компании с сильными фундаментальными показателями</div>
+                        <div style="display: flex; align-items: center; gap: var(--space-8);"><span style="color: #10b981; font-size: var(--font-size-xl);">✓</span> Следование институциональным потокам</div>
+                        <div style="display: flex; align-items: center; gap: var(--space-8);"><span style="color: #10b981; font-size: var(--font-size-xl);">✓</span> Опционы для оптимизации входа и дохода</div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: var(--space-32);">
+                    <h3 style="font-size: var(--font-size-xl); margin-bottom: var(--space-16); color: var(--color-primary);">Строгие ограничения</h3>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-16);">
+                        <div style="display: flex; align-items: center; gap: var(--space-8);"><span style="color: #ef4444; font-size: var(--font-size-xl);">✗</span> Плечевые ETF (избыточный риск)</div>
+                        <div style="display: flex; align-items: center; gap: var(--space-8);"><span style="color: #ef4444; font-size: var(--font-size-xl);">✗</span> Короткие позиции (шорты)</div>
+                        <div style="display: flex; align-items: center; gap: var(--space-8);"><span style="color: #ef4444; font-size: var(--font-size-xl);">✗</span> Низколиквидные активы</div>
+                        <div style="display: flex; align-items: center; gap: var(--space-8);"><span style="color: #ef4444; font-size: var(--font-size-xl);">✗</span> Спекулятивные инструменты</div>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    Сохранение капитала важнее максимизации доходности в краткосрочном периоде
+                </div>
+            </div>
+
+            <!-- Slide 10: Target Model -->
+            <div class="slide" data-slide="10">
+                <h2>Целевая Структура Портфеля</h2>
+                
+                <p style="font-size: var(--font-size-xl); margin-bottom: var(--space-24); font-weight: var(--font-weight-medium);">Цель стратегии — создать портфель устойчивых активов, отражающих основные денежные потоки мировой экономики, и управлять им на основе объективных индикаторов.</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-16); margin: var(--space-24) 0;">
+                    <div>
+                        <h3 style="color: #10b981; margin-bottom: var(--space-12); font-size: var(--font-size-lg);">Базовые активы</h3>
+                        <div style="background: rgba(16, 185, 129, 0.1); padding: var(--space-16); border-radius: var(--radius-md); font-size: var(--font-size-md);">
+                            → Топ-20 компаний S&P 500<br>
+                            → 50% капитализации индекса
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="color: #f59e0b; margin-bottom: var(--space-12); font-size: var(--font-size-lg);">Управление</h3>
+                        <div style="background: rgba(245, 158, 11, 0.1); padding: var(--space-16); border-radius: var(--radius-md); font-size: var(--font-size-md);">
+                            → Глобальные тренды<br>
+                            → Использование сезонности
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="color: #3b82f6; margin-bottom: var(--space-12); font-size: var(--font-size-lg);">Индикаторы</h3>
+                        <div style="background: rgba(59, 130, 246, 0.1); padding: var(--space-16); border-radius: var(--radius-md); font-size: var(--font-size-md);">
+                            → Макроэкономические данные<br>
+                            → Институциональные потоки (опционы)<br>
+                            → Технические уровни
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="highlight-box" style="margin: var(--space-32) 0;">
+                    Систематический подход, основанный на данных
+                </div>
+                
+                <div class="stats" style="font-size: var(--font-size-xl); text-align: center;">
+                    <strong>свыше $1 трлн</strong> — годовой приток в пассивные фонды
+                </div>
+                
+                <div class="closing">
+                    Цель стратегии — создать портфель устойчивых активов, отражающих основные денежные потоки мировой экономики, и управлять им на основе объективных индикаторов.
+                </div>
+                
+                <div style="text-align: center; margin-top: var(--space-24); font-size: var(--font-size-xl); color: #1e3a8a;">
+                    <strong>Вопросы? Давайте обсудим 📊</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)" disabled>← Назад</button>
+            <div class="slide-counter">
+                <span id="currentSlide">1</span> из <span id="totalSlides">10</span>
+            </div>
+            <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">Далее →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 1;
+        const totalSlides = 10;
+
+        function showSlide(index) {
+            // Hide all slides
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            // Show current slide
+            const currentSlide = document.querySelector(`[data-slide="${index}"]`);
+            if (currentSlide) {
+                currentSlide.classList.add('active');
+            }
+            
+            // Update counter
+            document.getElementById('currentSlide').textContent = index;
+            
+            // Update navigation buttons
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.disabled = (index === 1);
+            nextBtn.disabled = (index === totalSlides);
+            
+            if (index === totalSlides) {
+                nextBtn.textContent = 'Завершить';
+            } else {
+                nextBtn.textContent = 'Далее →';
+            }
+        }
+
+        function changeSlide(direction) {
+            const newIndex = currentSlideIndex + direction;
+            
+            if (newIndex >= 1 && newIndex <= totalSlides) {
+                currentSlideIndex = newIndex;
+                showSlide(currentSlideIndex);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                if (currentSlideIndex < totalSlides) {
+                    changeSlide(1);
+                }
+                event.preventDefault();
+            } else if (event.key === 'ArrowLeft') {
+                if (currentSlideIndex > 1) {
+                    changeSlide(-1);
+                }
+                event.preventDefault();
+            } else if (event.key === 'Home') {
+                currentSlideIndex = 1;
+                showSlide(currentSlideIndex);
+                event.preventDefault();
+            } else if (event.key === 'End') {
+                currentSlideIndex = totalSlides;
+                showSlide(currentSlideIndex);
+                event.preventDefault();
+            }
+        });
+
+        // Touch/swipe support for mobile
+        let startX = null;
+        let startY = null;
+
+        document.addEventListener('touchstart', function(event) {
+            startX = event.touches[0].clientX;
+            startY = event.touches[0].clientY;
+        });
+
+        document.addEventListener('touchend', function(event) {
+            if (startX === null || startY === null) {
+                return;
+            }
+
+            const endX = event.changedTouches[0].clientX;
+            const endY = event.changedTouches[0].clientY;
+            
+            const deltaX = startX - endX;
+            const deltaY = startY - endY;
+            
+            // Only trigger if horizontal swipe is more significant than vertical
+            if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 50) {
+                if (deltaX > 0) {
+                    // Swipe left - next slide
+                    if (currentSlideIndex < totalSlides) {
+                        changeSlide(1);
+                    }
+                } else {
+                    // Swipe right - previous slide
+                    if (currentSlideIndex > 1) {
+                        changeSlide(-1);
+                    }
+                }
+            }
+            
+            startX = null;
+            startY = null;
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            showSlide(1);
+            document.getElementById('totalSlides').textContent = totalSlides;
+        });
+    </script>
+</body>
+</html>
